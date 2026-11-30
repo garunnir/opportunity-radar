@@ -1,0 +1,4 @@
+channels: [telegram]          # telegram | stdout  (여러 개 가능)
+min_score: 60                  # 이 점수 이상만 알림
+max_items: 15                  # 한 번에 보낼 최대 건수
+send_when_empty: false         # 추천이 없어도 "없음" 메시지 보낼지

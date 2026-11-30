@@ -1,0 +1,20 @@
+# 수집 대상. enabled 로 켜고 끕니다.
+# 새 출처: alrimi/sources/ 에 파일 추가 후 여기에 같은 이름으로 등록.
+
+cheongyak:
+  enabled: true
+  lookback_days: 14          # 최근 N일 내 모집공고만
+  kinds: [apt, remain]       # apt | remain | officetel | public_rent
+
+bizinfo:
+  enabled: false             # BIZINFO_KEY 발급 후 true 로
+  count: 100
+  # hashtags: [서울, 창업]
+
+work24:
+  enabled: false             # WORK24_KEY 발급 후 true 로
+  count: 100
+  # endpoint: https://...    # 발급받은 명세의 URL 이 다르면 여기에
+  # params:                  # 고용24 API 검색 파라미터를 그대로 전달
+  #   region: "11000"        # 서울
+  #   keyword: 백엔드

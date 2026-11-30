@@ -1,0 +1,6 @@
+model: sonnet                  # sonnet | opus | haiku 또는 전체 모델 ID
+batch_size: 20                 # 한 번의 에이전트 호출에 넣을 공고 수
+max_turns: 15
+max_budget_usd: 1.0            # 한 번 호출당 비용 상한
+allow_web_fetch: false         # true 면 에이전트가 공고 상세 페이지를 직접 읽음 (정확↑ 비용↑)
+db_path: data/alrimi.db
