@@ -34,8 +34,7 @@ jobs:
 
       - name: Run
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # 구독 사용량
-          # ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}           # 종량제로 바꿀 때
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # 크레딧 연결된 Console 조직의 키
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
           BIZINFO_KEY: ${{ secrets.BIZINFO_KEY }}
           WORK24_KEY: ${{ secrets.WORK24_KEY }}
