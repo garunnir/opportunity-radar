@@ -25,11 +25,21 @@ pytest                               # 테스트
 ### 필요한 키
 | 키 | 발급처 | 용도 |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | console.anthropic.com | 에이전트 판단 |
+| `CLAUDE_CODE_OAUTH_TOKEN` | `claude setup-token` (Pro/Max 구독) | 에이전트 판단, 구독 사용량에서 차감 |
+| (대신) `ANTHROPIC_API_KEY` | console.anthropic.com | 종량제로 돌릴 때 |
 | `DATA_GO_KR_KEY` | data.go.kr → "청약홈 분양정보 조회 서비스" 활용신청 | 청약 |
 | `BIZINFO_KEY` | bizinfo.go.kr 지원사업 API | 지원사업 |
 | `WORK24_KEY` | 고용24 OpenAPI | 채용 |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | 텔레그램 @BotFather | 알림 |
+
+### 구독 사용량으로 돌리기
+```bash
+npm install -g @anthropic-ai/claude-code
+claude setup-token        # 브라우저 로그인 → sk-ant-oat01-... 토큰 출력
+```
+이 토큰을 `.env` 의 `CLAUDE_CODE_OAUTH_TOKEN` (Actions 에서는 같은 이름의 Secret)에 넣으면 됩니다.
+`ANTHROPIC_API_KEY` 가 함께 설정돼 있으면 그쪽이 우선되어 종량제로 과금되니 비워 두세요.
+구독 사용량은 평소 Claude/Claude Code 사용과 한도를 나눠 쓰므로, `config/agent.yaml` 의 `model: haiku` 로 낮추면 더 아낄 수 있습니다.
 
 ## 조건이 바뀌었을 때 — 어디를 고치나
 
